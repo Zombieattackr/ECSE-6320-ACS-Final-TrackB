@@ -1,0 +1,10 @@
+__pycache__/
+replay.dll
+replay.so
+reproductions/
+.env-*/
+*.zip
+Milestone-C.zip
+.venv/
+*.pyc
+results/scratch*/

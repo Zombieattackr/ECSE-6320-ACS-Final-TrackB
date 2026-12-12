@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page migration plots</title>
+<style>
+body {max-width: 75rem; margin: 2rem auto; padding: 0 1rem; color: #183750; background: #f5f8fa; font: 1rem/1.5 Inter, Arial, sans-serif}
+h1 {font-size: 1.8rem} label {display: block; margin: .5rem 0} select {font: inherit; max-width: 100%}
+img {display: block; width: 100%; height: auto; margin-top: 1rem} a {color: #126957}
+</style></head><body>
+<h1>Page migration plots</h1>
+<label>Experiment <select id="experiment"></select></label>
+<label>Plot <select id="plot"><optgroup label="E1">
+<option value="results/E1/00.svg">Policy speedup vs. static · empty-0 (00)</option>
+<option value="results/E1/01.svg">Policy speedup vs. static · empty-1 (01)</option>
+<option value="results/E1/02.svg">Policy speedup vs. static · empty-2 (02)</option>
+<option value="results/E1/03.svg">Policy speedup vs. static · empty-3 (03)</option>
+<option value="results/E1/04.svg">Policy speedup vs. static · empty-4 (04)</option>
+<option value="results/E1/05.svg">Policy speedup vs. static · empty-5 (05)</option>
+<option value="results/E1/06.svg">Policy speedup vs. static · empty-6 (06)</option>
+<option value="results/E1/07.svg">Policy speedup vs. static · empty-7 (07)</option>
+<option value="results/E1/08.svg">Policy speedup vs. static · empty-8 (08)</option>
+<option value="results/E1/09.svg">Policy speedup vs. static · empty-9 (09)</option>
+<option value="results/E1/10.svg">Policy speedup vs. static · empty-10 (10)</option>
+<option value="results/E1/11.svg">Policy speedup vs. static · empty-11 (11)</option>
+<option value="results/E1/12.svg">Policy speedup vs. static · empty-12 (12)</option>
+<option value="results/E1/13.svg">Policy speedup vs. static · empty-13 (13)</option>
+<option value="results/E1/14.svg">Policy speedup vs. static · empty-14 (14)</option>
+<option value="results/E1/15.svg">Policy speedup vs. static · empty-15 (15)</option>
+<option value="results/E1/16.svg">Policy speedup vs. static · empty-16 (16)</option>
+<option value="results/E1/17.svg">Policy speedup vs. static · empty-17 (17)</option>
+<option value="results/E1/18.svg">Policy speedup vs. static · empty-18 (18)</option>
+<option value="results/E1/19.svg">Policy speedup vs. static · empty-19 (19)</option>
+<option value="results/E1/20.svg">Policy speedup vs. static · empty-20 (20)</option>
+<option value="results/E1/21.svg">Policy speedup vs. static · empty-21 (21)</option>
+<option value="results/E1/22.svg">Policy speedup vs. static · empty-22 (22)</option>
+<option value="results/E1/23.svg">Policy speedup vs. static · empty-23 (23)</option>
+<option value="results/E1/24.svg">Policy speedup vs. static · empty-24 (24)</option>
+<option value="results/E1/25.svg">Policy speedup vs. static · full-0 (25)</option>
+<option value="results/E1/26.svg">Policy speedup vs. static · full-1 (26)</option>
+<option value="results/E1/27.svg">Policy speedup vs. static · full-2 (27)</option>
+<option value="results/E1/28.svg">Policy speedup vs. static · full-3 (28)</option>
+<option value="results/E1/29.svg">Policy speedup vs. static · full-4 (29)</option>
+<option value="results/E1/30.svg">Policy speedup vs. static · full-5 (30)</option>
+<option value="results/E1/31.svg">Policy speedup vs. static · full-6 (31)</option>
+<option value="results/E1/32.svg">Policy speedup vs. static · full-7 (32)</option>
+<option value="results/E1/33.svg">Policy speedup vs. static · full-8 (33)</option>
+<option value="results/E1/34.svg">Policy speedup vs. static · full-9 (34)</option>
+<option value="results/E1/35.svg">Policy speedup vs. static · full-10 (35)</option>
+<option value="results/E1/36.svg">Policy speedup vs. static · full-11 (36)</option>
+<option value="results/E1/37.svg">Policy speedup vs. static · full-12 (37)</option>
+<option value="results/E1/38.svg">Policy speedup vs. static · full-13 (38)</option>
+<option value="results/E1/39.svg">Policy speedup vs. static · full-14 (39)</option>
+<option value="results/E1/40.svg">Policy speedup vs. static · full-15 (40)</option>
+<option value="results/E1/41.svg">Policy speedup vs. static · full-16 (41)</option>
+<option value="results/E1/42.svg">Policy speedup vs. static · full-17 (42)</option>
+<option value="results/E1/43.svg">Policy speedup vs. static · full-18 (43)</option>
+<option value="results/E1/44.svg">Policy speedup vs. static · full-19 (44)</option>
+<option value="results/E1/45.svg">Policy speedup vs. static · full-20 (45)</option>
+<option value="results/E1/46.svg">Policy speedup vs. static · full-21 (46)</option>
+<option value="results/E1/47.svg">Policy speedup vs. static · full-22 (47)</option>
+<option value="results/E1/48.svg">Policy speedup vs. static · full-23 (48)</option>
+<option value="results/E1/49.svg">Policy speedup vs. static · full-24 (49)</option>
+</optgroup>
+<optgroup label="expanded/figures">
+<option value="results/expanded/figures/adaptive-bandwidth.svg">Adaptive · workload vs. copy bandwidth (GB/s) — Adaptive · 500K history · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (adaptive-bandwidth)</option>
+<option value="results/expanded/figures/adaptive-capacity.svg">Adaptive · workload vs. local capacity — Adaptive · 500K history · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (adaptive-capacity)</option>
+<option value="results/expanded/figures/adaptive-fixed_ns.svg">Adaptive · workload vs. fixed cost per move (ns) — Adaptive · 500K history · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (adaptive-fixed_ns)</option>
+<option value="results/expanded/figures/adaptive-link-bursty.svg">Adaptive on Bursty · 12 repeats + 64 random · latency vs. bandwidth — 500K history · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (adaptive-link-bursty)</option>
+<option value="results/expanded/figures/adaptive-link-changing.svg">Adaptive on Changing hot set · 90% on 10% · 50K phases · latency vs. bandwidth — 500K history · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (adaptive-link-changing)</option>
+<option value="results/expanded/figures/adaptive-link-lines.svg">Adaptive on Line scan · 64 B stride · latency vs. bandwidth — 500K history · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (adaptive-link-lines)</option>
+<option value="results/expanded/figures/adaptive-link-sequential.svg">Adaptive on Sequential · 4 KiB stride · latency vs. bandwidth — 500K history · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (adaptive-link-sequential)</option>
+<option value="results/expanded/figures/adaptive-link-stable.svg">Adaptive on Stable hot set · 90% on 10% · latency vs. bandwidth — 500K history · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (adaptive-link-stable)</option>
+<option value="results/expanded/figures/adaptive-link-uniform.svg">Adaptive on Uniform random · latency vs. bandwidth — 500K history · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (adaptive-link-uniform)</option>
+<option value="results/expanded/figures/adaptive-link-zipf.svg">Adaptive on Zipf · exponent 1.1 · latency vs. bandwidth — 500K history · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (adaptive-link-zipf)</option>
+<option value="results/expanded/figures/adaptive-locality-changing.svg">Adaptive · hot-set size vs. access concentration — 500K history · changing hot set every 50K requests · columns show share of accesses to hot pages (adaptive-locality-changing)</option>
+<option value="results/expanded/figures/adaptive-locality-stable.svg">Adaptive · hot-set size vs. access concentration — 500K history · stable hot set · columns show share of accesses to hot pages (adaptive-locality-stable)</option>
+<option value="results/expanded/figures/adaptive-page_bytes.svg">Adaptive · workload vs. migration page size — Adaptive · 500K history · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (adaptive-page_bytes)</option>
+<option value="results/expanded/figures/adaptive-phase.svg">Adaptive · hot-set concentration vs. phase duration — 500K history · rows show access share on page share · columns show requests per phase · zero overlap (adaptive-phase)</option>
+<option value="results/expanded/figures/adaptive-remote_ns.svg">Adaptive · workload vs. remote latency (ns) — Adaptive · 500K history · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (adaptive-remote_ns)</option>
+<option value="results/expanded/figures/adaptive-sweep.svg">Adaptive · workload vs. history length — Columns show requests. Stable and changing use 90% on 10% with 50K requests per changing phase. (adaptive-sweep)</option>
+<option value="results/expanded/figures/burst-bandwidth.svg">Burst-aware · workload vs. copy bandwidth (GB/s) — Burst-aware · 16 / 100K + 3 / 1K, factor 5 · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (burst-bandwidth)</option>
+<option value="results/expanded/figures/burst-bursty.svg">Burst-aware on Bursty · 12 repeats + 64 random · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. Burst trigger fixed at 3 / 1K, factor 5. (burst-bursty)</option>
+<option value="results/expanded/figures/burst-capacity.svg">Burst-aware · workload vs. local capacity — Burst-aware · 16 / 100K + 3 / 1K, factor 5 · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (burst-capacity)</option>
+<option value="results/expanded/figures/burst-changing.svg">Burst-aware on Changing hot set · 90% on 10% · 50K phases · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. Burst trigger fixed at 3 / 1K, factor 5. (burst-changing)</option>
+<option value="results/expanded/figures/burst-fixed_ns.svg">Burst-aware · workload vs. fixed cost per move (ns) — Burst-aware · 16 / 100K + 3 / 1K, factor 5 · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (burst-fixed_ns)</option>
+<option value="results/expanded/figures/burst-lines.svg">Burst-aware on Line scan · 64 B stride · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. Burst trigger fixed at 3 / 1K, factor 5. (burst-lines)</option>
+<option value="results/expanded/figures/burst-link-bursty.svg">Burst-aware on Bursty · 12 repeats + 64 random · latency vs. bandwidth — 16 / 100K + 3 / 1K, factor 5 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (burst-link-bursty)</option>
+<option value="results/expanded/figures/burst-link-changing.svg">Burst-aware on Changing hot set · 90% on 10% · 50K phases · latency vs. bandwidth — 16 / 100K + 3 / 1K, factor 5 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (burst-link-changing)</option>
+<option value="results/expanded/figures/burst-link-lines.svg">Burst-aware on Line scan · 64 B stride · latency vs. bandwidth — 16 / 100K + 3 / 1K, factor 5 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (burst-link-lines)</option>
+<option value="results/expanded/figures/burst-link-sequential.svg">Burst-aware on Sequential · 4 KiB stride · latency vs. bandwidth — 16 / 100K + 3 / 1K, factor 5 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (burst-link-sequential)</option>
+<option value="results/expanded/figures/burst-link-stable.svg">Burst-aware on Stable hot set · 90% on 10% · latency vs. bandwidth — 16 / 100K + 3 / 1K, factor 5 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (burst-link-stable)</option>
+<option value="results/expanded/figures/burst-link-uniform.svg">Burst-aware on Uniform random · latency vs. bandwidth — 16 / 100K + 3 / 1K, factor 5 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (burst-link-uniform)</option>
+<option value="results/expanded/figures/burst-link-zipf.svg">Burst-aware on Zipf · exponent 1.1 · latency vs. bandwidth — 16 / 100K + 3 / 1K, factor 5 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (burst-link-zipf)</option>
+<option value="results/expanded/figures/burst-locality-changing.svg">Burst-aware · hot-set size vs. access concentration — 16 / 100K + 3 / 1K, factor 5 · changing hot set every 50K requests · columns show share of accesses to hot pages (burst-locality-changing)</option>
+<option value="results/expanded/figures/burst-locality-stable.svg">Burst-aware · hot-set size vs. access concentration — 16 / 100K + 3 / 1K, factor 5 · stable hot set · columns show share of accesses to hot pages (burst-locality-stable)</option>
+<option value="results/expanded/figures/burst-page_bytes.svg">Burst-aware · workload vs. migration page size — Burst-aware · 16 / 100K + 3 / 1K, factor 5 · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (burst-page_bytes)</option>
+<option value="results/expanded/figures/burst-phase.svg">Burst-aware · hot-set concentration vs. phase duration — 16 / 100K + 3 / 1K, factor 5 · rows show access share on page share · columns show requests per phase · zero overlap (burst-phase)</option>
+<option value="results/expanded/figures/burst-remote_ns.svg">Burst-aware · workload vs. remote latency (ns) — Burst-aware · 16 / 100K + 3 / 1K, factor 5 · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (burst-remote_ns)</option>
+<option value="results/expanded/figures/burst-sequential.svg">Burst-aware on Sequential · 4 KiB stride · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. Burst trigger fixed at 3 / 1K, factor 5. (burst-sequential)</option>
+<option value="results/expanded/figures/burst-stable.svg">Burst-aware on Stable hot set · 90% on 10% · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. Burst trigger fixed at 3 / 1K, factor 5. (burst-stable)</option>
+<option value="results/expanded/figures/burst-uniform.svg">Burst-aware on Uniform random · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. Burst trigger fixed at 3 / 1K, factor 5. (burst-uniform)</option>
+<option value="results/expanded/figures/burst-zipf.svg">Burst-aware on Zipf · exponent 1.1 · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. Burst trigger fixed at 3 / 1K, factor 5. (burst-zipf)</option>
+<option value="results/expanded/figures/cost-bandwidth.svg">Cost-aware · workload vs. copy bandwidth (GB/s) — Cost-aware · 100K history and horizon · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (cost-bandwidth)</option>
+<option value="results/expanded/figures/cost-bursty.svg">Cost-aware on Bursty · 12 repeats + 64 random · history vs. prediction horizon — Rows show observed requests. Columns show predicted requests. Victim selection uses LRU. (cost-bursty)</option>
+<option value="results/expanded/figures/cost-capacity.svg">Cost-aware · workload vs. local capacity — Cost-aware · 100K history and horizon · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (cost-capacity)</option>
+<option value="results/expanded/figures/cost-changing.svg">Cost-aware on Changing hot set · 90% on 10% · 50K phases · history vs. prediction horizon — Rows show observed requests. Columns show predicted requests. Victim selection uses LRU. (cost-changing)</option>
+<option value="results/expanded/figures/cost-fixed_ns.svg">Cost-aware · workload vs. fixed cost per move (ns) — Cost-aware · 100K history and horizon · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (cost-fixed_ns)</option>
+<option value="results/expanded/figures/cost-lines.svg">Cost-aware on Line scan · 64 B stride · history vs. prediction horizon — Rows show observed requests. Columns show predicted requests. Victim selection uses LRU. (cost-lines)</option>
+<option value="results/expanded/figures/cost-link-bursty.svg">Cost-aware on Bursty · 12 repeats + 64 random · latency vs. bandwidth — 100K history and horizon · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (cost-link-bursty)</option>
+<option value="results/expanded/figures/cost-link-changing.svg">Cost-aware on Changing hot set · 90% on 10% · 50K phases · latency vs. bandwidth — 100K history and horizon · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (cost-link-changing)</option>
+<option value="results/expanded/figures/cost-link-lines.svg">Cost-aware on Line scan · 64 B stride · latency vs. bandwidth — 100K history and horizon · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (cost-link-lines)</option>
+<option value="results/expanded/figures/cost-link-sequential.svg">Cost-aware on Sequential · 4 KiB stride · latency vs. bandwidth — 100K history and horizon · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (cost-link-sequential)</option>
+<option value="results/expanded/figures/cost-link-stable.svg">Cost-aware on Stable hot set · 90% on 10% · latency vs. bandwidth — 100K history and horizon · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (cost-link-stable)</option>
+<option value="results/expanded/figures/cost-link-uniform.svg">Cost-aware on Uniform random · latency vs. bandwidth — 100K history and horizon · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (cost-link-uniform)</option>
+<option value="results/expanded/figures/cost-link-zipf.svg">Cost-aware on Zipf · exponent 1.1 · latency vs. bandwidth — 100K history and horizon · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (cost-link-zipf)</option>
+<option value="results/expanded/figures/cost-locality-changing.svg">Cost-aware · hot-set size vs. access concentration — 100K history and horizon · changing hot set every 50K requests · columns show share of accesses to hot pages (cost-locality-changing)</option>
+<option value="results/expanded/figures/cost-locality-stable.svg">Cost-aware · hot-set size vs. access concentration — 100K history and horizon · stable hot set · columns show share of accesses to hot pages (cost-locality-stable)</option>
+<option value="results/expanded/figures/cost-page_bytes.svg">Cost-aware · workload vs. migration page size — Cost-aware · 100K history and horizon · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (cost-page_bytes)</option>
+<option value="results/expanded/figures/cost-phase.svg">Cost-aware · hot-set concentration vs. phase duration — 100K history and horizon · rows show access share on page share · columns show requests per phase · zero overlap (cost-phase)</option>
+<option value="results/expanded/figures/cost-remote_ns.svg">Cost-aware · workload vs. remote latency (ns) — Cost-aware · 100K history and horizon · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (cost-remote_ns)</option>
+<option value="results/expanded/figures/cost-sequential.svg">Cost-aware on Sequential · 4 KiB stride · history vs. prediction horizon — Rows show observed requests. Columns show predicted requests. Victim selection uses LRU. (cost-sequential)</option>
+<option value="results/expanded/figures/cost-stable.svg">Cost-aware on Stable hot set · 90% on 10% · history vs. prediction horizon — Rows show observed requests. Columns show predicted requests. Victim selection uses LRU. (cost-stable)</option>
+<option value="results/expanded/figures/cost-uniform.svg">Cost-aware on Uniform random · history vs. prediction horizon — Rows show observed requests. Columns show predicted requests. Victim selection uses LRU. (cost-uniform)</option>
+<option value="results/expanded/figures/cost-zipf.svg">Cost-aware on Zipf · exponent 1.1 · history vs. prediction horizon — Rows show observed requests. Columns show predicted requests. Victim selection uses LRU. (cost-zipf)</option>
+<option value="results/expanded/figures/defaults.svg">Original and tuned defaults across seven workloads — Columns show the geometric mean across equally weighted workloads. Both profiles use the same fresh seeds. (defaults)</option>
+<option value="results/expanded/figures/immediate-bandwidth.svg">Immediate · workload vs. copy bandwidth (GB/s) — Immediate · every miss · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (immediate-bandwidth)</option>
+<option value="results/expanded/figures/immediate-capacity.svg">Immediate · workload vs. local capacity — Immediate · every miss · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (immediate-capacity)</option>
+<option value="results/expanded/figures/immediate-fixed_ns.svg">Immediate · workload vs. fixed cost per move (ns) — Immediate · every miss · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (immediate-fixed_ns)</option>
+<option value="results/expanded/figures/immediate-link-bursty.svg">Immediate on Bursty · 12 repeats + 64 random · latency vs. bandwidth — every miss · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (immediate-link-bursty)</option>
+<option value="results/expanded/figures/immediate-link-changing.svg">Immediate on Changing hot set · 90% on 10% · 50K phases · latency vs. bandwidth — every miss · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (immediate-link-changing)</option>
+<option value="results/expanded/figures/immediate-link-lines.svg">Immediate on Line scan · 64 B stride · latency vs. bandwidth — every miss · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (immediate-link-lines)</option>
+<option value="results/expanded/figures/immediate-link-sequential.svg">Immediate on Sequential · 4 KiB stride · latency vs. bandwidth — every miss · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (immediate-link-sequential)</option>
+<option value="results/expanded/figures/immediate-link-stable.svg">Immediate on Stable hot set · 90% on 10% · latency vs. bandwidth — every miss · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (immediate-link-stable)</option>
+<option value="results/expanded/figures/immediate-link-uniform.svg">Immediate on Uniform random · latency vs. bandwidth — every miss · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (immediate-link-uniform)</option>
+<option value="results/expanded/figures/immediate-link-zipf.svg">Immediate on Zipf · exponent 1.1 · latency vs. bandwidth — every miss · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (immediate-link-zipf)</option>
+<option value="results/expanded/figures/immediate-locality-changing.svg">Immediate · hot-set size vs. access concentration — every miss · changing hot set every 50K requests · columns show share of accesses to hot pages (immediate-locality-changing)</option>
+<option value="results/expanded/figures/immediate-locality-stable.svg">Immediate · hot-set size vs. access concentration — every miss · stable hot set · columns show share of accesses to hot pages (immediate-locality-stable)</option>
+<option value="results/expanded/figures/immediate-page_bytes.svg">Immediate · workload vs. migration page size — Immediate · every miss · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (immediate-page_bytes)</option>
+<option value="results/expanded/figures/immediate-phase.svg">Immediate · hot-set concentration vs. phase duration — every miss · rows show access share on page share · columns show requests per phase · zero overlap (immediate-phase)</option>
+<option value="results/expanded/figures/immediate-remote_ns.svg">Immediate · workload vs. remote latency (ns) — Immediate · every miss · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (immediate-remote_ns)</option>
+<option value="results/expanded/figures/oracle_lru-bandwidth.svg">Oracle-LRU · workload vs. copy bandwidth (GB/s) — Oracle-LRU · 1M lookahead · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (oracle_lru-bandwidth)</option>
+<option value="results/expanded/figures/oracle_lru-capacity.svg">Oracle-LRU · workload vs. local capacity — Oracle-LRU · 1M lookahead · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (oracle_lru-capacity)</option>
+<option value="results/expanded/figures/oracle_lru-fixed_ns.svg">Oracle-LRU · workload vs. fixed cost per move (ns) — Oracle-LRU · 1M lookahead · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (oracle_lru-fixed_ns)</option>
+<option value="results/expanded/figures/oracle_lru-link-bursty.svg">Oracle-LRU on Bursty · 12 repeats + 64 random · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_lru-link-bursty)</option>
+<option value="results/expanded/figures/oracle_lru-link-changing.svg">Oracle-LRU on Changing hot set · 90% on 10% · 50K phases · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_lru-link-changing)</option>
+<option value="results/expanded/figures/oracle_lru-link-lines.svg">Oracle-LRU on Line scan · 64 B stride · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_lru-link-lines)</option>
+<option value="results/expanded/figures/oracle_lru-link-sequential.svg">Oracle-LRU on Sequential · 4 KiB stride · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_lru-link-sequential)</option>
+<option value="results/expanded/figures/oracle_lru-link-stable.svg">Oracle-LRU on Stable hot set · 90% on 10% · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_lru-link-stable)</option>
+<option value="results/expanded/figures/oracle_lru-link-uniform.svg">Oracle-LRU on Uniform random · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_lru-link-uniform)</option>
+<option value="results/expanded/figures/oracle_lru-link-zipf.svg">Oracle-LRU on Zipf · exponent 1.1 · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_lru-link-zipf)</option>
+<option value="results/expanded/figures/oracle_lru-locality-changing.svg">Oracle-LRU · hot-set size vs. access concentration — 1M lookahead · changing hot set every 50K requests · columns show share of accesses to hot pages (oracle_lru-locality-changing)</option>
+<option value="results/expanded/figures/oracle_lru-locality-stable.svg">Oracle-LRU · hot-set size vs. access concentration — 1M lookahead · stable hot set · columns show share of accesses to hot pages (oracle_lru-locality-stable)</option>
+<option value="results/expanded/figures/oracle_lru-page_bytes.svg">Oracle-LRU · workload vs. migration page size — Oracle-LRU · 1M lookahead · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (oracle_lru-page_bytes)</option>
+<option value="results/expanded/figures/oracle_lru-phase.svg">Oracle-LRU · hot-set concentration vs. phase duration — 1M lookahead · rows show access share on page share · columns show requests per phase · zero overlap (oracle_lru-phase)</option>
+<option value="results/expanded/figures/oracle_lru-remote_ns.svg">Oracle-LRU · workload vs. remote latency (ns) — Oracle-LRU · 1M lookahead · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (oracle_lru-remote_ns)</option>
+<option value="results/expanded/figures/oracle_lru-sweep.svg">Oracle-LRU · workload vs. future lookahead — Columns show requests. Stable and changing use 90% on 10% with 50K requests per changing phase. (oracle_lru-sweep)</option>
+<option value="results/expanded/figures/oracle_min-bandwidth.svg">Oracle-Min · workload vs. copy bandwidth (GB/s) — Oracle-Min · 1M lookahead · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (oracle_min-bandwidth)</option>
+<option value="results/expanded/figures/oracle_min-capacity.svg">Oracle-Min · workload vs. local capacity — Oracle-Min · 1M lookahead · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (oracle_min-capacity)</option>
+<option value="results/expanded/figures/oracle_min-fixed_ns.svg">Oracle-Min · workload vs. fixed cost per move (ns) — Oracle-Min · 1M lookahead · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (oracle_min-fixed_ns)</option>
+<option value="results/expanded/figures/oracle_min-link-bursty.svg">Oracle-Min on Bursty · 12 repeats + 64 random · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_min-link-bursty)</option>
+<option value="results/expanded/figures/oracle_min-link-changing.svg">Oracle-Min on Changing hot set · 90% on 10% · 50K phases · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_min-link-changing)</option>
+<option value="results/expanded/figures/oracle_min-link-lines.svg">Oracle-Min on Line scan · 64 B stride · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_min-link-lines)</option>
+<option value="results/expanded/figures/oracle_min-link-sequential.svg">Oracle-Min on Sequential · 4 KiB stride · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_min-link-sequential)</option>
+<option value="results/expanded/figures/oracle_min-link-stable.svg">Oracle-Min on Stable hot set · 90% on 10% · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_min-link-stable)</option>
+<option value="results/expanded/figures/oracle_min-link-uniform.svg">Oracle-Min on Uniform random · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_min-link-uniform)</option>
+<option value="results/expanded/figures/oracle_min-link-zipf.svg">Oracle-Min on Zipf · exponent 1.1 · latency vs. bandwidth — 1M lookahead · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (oracle_min-link-zipf)</option>
+<option value="results/expanded/figures/oracle_min-locality-changing.svg">Oracle-Min · hot-set size vs. access concentration — 1M lookahead · changing hot set every 50K requests · columns show share of accesses to hot pages (oracle_min-locality-changing)</option>
+<option value="results/expanded/figures/oracle_min-locality-stable.svg">Oracle-Min · hot-set size vs. access concentration — 1M lookahead · stable hot set · columns show share of accesses to hot pages (oracle_min-locality-stable)</option>
+<option value="results/expanded/figures/oracle_min-page_bytes.svg">Oracle-Min · workload vs. migration page size — Oracle-Min · 1M lookahead · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (oracle_min-page_bytes)</option>
+<option value="results/expanded/figures/oracle_min-phase.svg">Oracle-Min · hot-set concentration vs. phase duration — 1M lookahead · rows show access share on page share · columns show requests per phase · zero overlap (oracle_min-phase)</option>
+<option value="results/expanded/figures/oracle_min-remote_ns.svg">Oracle-Min · workload vs. remote latency (ns) — Oracle-Min · 1M lookahead · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (oracle_min-remote_ns)</option>
+<option value="results/expanded/figures/oracle_min-sweep.svg">Oracle-Min · workload vs. future lookahead — Columns show requests. Stable and changing use 90% on 10% with 50K requests per changing phase. (oracle_min-sweep)</option>
+<option value="results/expanded/figures/threshold-bandwidth.svg">Fixed count · workload vs. copy bandwidth (GB/s) — Fixed count · 16 hits / 100K · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (threshold-bandwidth)</option>
+<option value="results/expanded/figures/threshold-bursty.svg">Fixed count on Bursty · 12 repeats + 64 random · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. (threshold-bursty)</option>
+<option value="results/expanded/figures/threshold-capacity.svg">Fixed count · workload vs. local capacity — Fixed count · 16 hits / 100K · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (threshold-capacity)</option>
+<option value="results/expanded/figures/threshold-changing.svg">Fixed count on Changing hot set · 90% on 10% · 50K phases · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. (threshold-changing)</option>
+<option value="results/expanded/figures/threshold-fixed_ns.svg">Fixed count · workload vs. fixed cost per move (ns) — Fixed count · 16 hits / 100K · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (threshold-fixed_ns)</option>
+<option value="results/expanded/figures/threshold-lines.svg">Fixed count on Line scan · 64 B stride · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. (threshold-lines)</option>
+<option value="results/expanded/figures/threshold-link-bursty.svg">Fixed count on Bursty · 12 repeats + 64 random · latency vs. bandwidth — 16 hits / 100K · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (threshold-link-bursty)</option>
+<option value="results/expanded/figures/threshold-link-changing.svg">Fixed count on Changing hot set · 90% on 10% · 50K phases · latency vs. bandwidth — 16 hits / 100K · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (threshold-link-changing)</option>
+<option value="results/expanded/figures/threshold-link-lines.svg">Fixed count on Line scan · 64 B stride · latency vs. bandwidth — 16 hits / 100K · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (threshold-link-lines)</option>
+<option value="results/expanded/figures/threshold-link-sequential.svg">Fixed count on Sequential · 4 KiB stride · latency vs. bandwidth — 16 hits / 100K · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (threshold-link-sequential)</option>
+<option value="results/expanded/figures/threshold-link-stable.svg">Fixed count on Stable hot set · 90% on 10% · latency vs. bandwidth — 16 hits / 100K · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (threshold-link-stable)</option>
+<option value="results/expanded/figures/threshold-link-uniform.svg">Fixed count on Uniform random · latency vs. bandwidth — 16 hits / 100K · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (threshold-link-uniform)</option>
+<option value="results/expanded/figures/threshold-link-zipf.svg">Fixed count on Zipf · exponent 1.1 · latency vs. bandwidth — 16 hits / 100K · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (threshold-link-zipf)</option>
+<option value="results/expanded/figures/threshold-locality-changing.svg">Fixed count · hot-set size vs. access concentration — 16 hits / 100K · changing hot set every 50K requests · columns show share of accesses to hot pages (threshold-locality-changing)</option>
+<option value="results/expanded/figures/threshold-locality-stable.svg">Fixed count · hot-set size vs. access concentration — 16 hits / 100K · stable hot set · columns show share of accesses to hot pages (threshold-locality-stable)</option>
+<option value="results/expanded/figures/threshold-page_bytes.svg">Fixed count · workload vs. migration page size — Fixed count · 16 hits / 100K · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (threshold-page_bytes)</option>
+<option value="results/expanded/figures/threshold-phase.svg">Fixed count · hot-set concentration vs. phase duration — 16 hits / 100K · rows show access share on page share · columns show requests per phase · zero overlap (threshold-phase)</option>
+<option value="results/expanded/figures/threshold-remote_ns.svg">Fixed count · workload vs. remote latency (ns) — Fixed count · 16 hits / 100K · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (threshold-remote_ns)</option>
+<option value="results/expanded/figures/threshold-sequential.svg">Fixed count on Sequential · 4 KiB stride · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. (threshold-sequential)</option>
+<option value="results/expanded/figures/threshold-stable.svg">Fixed count on Stable hot set · 90% on 10% · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. (threshold-stable)</option>
+<option value="results/expanded/figures/threshold-uniform.svg">Fixed count on Uniform random · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. (threshold-uniform)</option>
+<option value="results/expanded/figures/threshold-zipf.svg">Fixed count on Zipf · exponent 1.1 · speedup vs. threshold and window — Columns show history in requests. Rows show the promotion threshold in hits. (threshold-zipf)</option>
+<option value="results/expanded/figures/tpp-bandwidth.svg">TPP-inspired · workload vs. copy bandwidth (GB/s) — TPP-inspired · 1K epoch, lifetime 2 · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (tpp-bandwidth)</option>
+<option value="results/expanded/figures/tpp-bursty.svg">TPP-inspired on Bursty · 12 repeats + 64 random · epoch size vs. lifetime — Rows show requests per epoch. Columns show the number of epochs a page remains active. (tpp-bursty)</option>
+<option value="results/expanded/figures/tpp-capacity.svg">TPP-inspired · workload vs. local capacity — TPP-inspired · 1K epoch, lifetime 2 · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (tpp-capacity)</option>
+<option value="results/expanded/figures/tpp-changing.svg">TPP-inspired on Changing hot set · 90% on 10% · 50K phases · epoch size vs. lifetime — Rows show requests per epoch. Columns show the number of epochs a page remains active. (tpp-changing)</option>
+<option value="results/expanded/figures/tpp-fixed_ns.svg">TPP-inspired · workload vs. fixed cost per move (ns) — TPP-inspired · 1K epoch, lifetime 2 · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (tpp-fixed_ns)</option>
+<option value="results/expanded/figures/tpp-lines.svg">TPP-inspired on Line scan · 64 B stride · epoch size vs. lifetime — Rows show requests per epoch. Columns show the number of epochs a page remains active. (tpp-lines)</option>
+<option value="results/expanded/figures/tpp-link-bursty.svg">TPP-inspired on Bursty · 12 repeats + 64 random · latency vs. bandwidth — 1K epoch, lifetime 2 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (tpp-link-bursty)</option>
+<option value="results/expanded/figures/tpp-link-changing.svg">TPP-inspired on Changing hot set · 90% on 10% · 50K phases · latency vs. bandwidth — 1K epoch, lifetime 2 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (tpp-link-changing)</option>
+<option value="results/expanded/figures/tpp-link-lines.svg">TPP-inspired on Line scan · 64 B stride · latency vs. bandwidth — 1K epoch, lifetime 2 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (tpp-link-lines)</option>
+<option value="results/expanded/figures/tpp-link-sequential.svg">TPP-inspired on Sequential · 4 KiB stride · latency vs. bandwidth — 1K epoch, lifetime 2 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (tpp-link-sequential)</option>
+<option value="results/expanded/figures/tpp-link-stable.svg">TPP-inspired on Stable hot set · 90% on 10% · latency vs. bandwidth — 1K epoch, lifetime 2 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (tpp-link-stable)</option>
+<option value="results/expanded/figures/tpp-link-uniform.svg">TPP-inspired on Uniform random · latency vs. bandwidth — 1K epoch, lifetime 2 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (tpp-link-uniform)</option>
+<option value="results/expanded/figures/tpp-link-zipf.svg">TPP-inspired on Zipf · exponent 1.1 · latency vs. bandwidth — 1K epoch, lifetime 2 · rows show remote latency in ns · columns show effective copy bandwidth in GB/s (tpp-link-zipf)</option>
+<option value="results/expanded/figures/tpp-locality-changing.svg">TPP-inspired · hot-set size vs. access concentration — 1K epoch, lifetime 2 · changing hot set every 50K requests · columns show share of accesses to hot pages (tpp-locality-changing)</option>
+<option value="results/expanded/figures/tpp-locality-stable.svg">TPP-inspired · hot-set size vs. access concentration — 1K epoch, lifetime 2 · stable hot set · columns show share of accesses to hot pages (tpp-locality-stable)</option>
+<option value="results/expanded/figures/tpp-page_bytes.svg">TPP-inspired · workload vs. migration page size — TPP-inspired · 1K epoch, lifetime 2 · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (tpp-page_bytes)</option>
+<option value="results/expanded/figures/tpp-phase.svg">TPP-inspired · hot-set concentration vs. phase duration — 1K epoch, lifetime 2 · rows show access share on page share · columns show requests per phase · zero overlap (tpp-phase)</option>
+<option value="results/expanded/figures/tpp-remote_ns.svg">TPP-inspired · workload vs. remote latency (ns) — TPP-inspired · 1K epoch, lifetime 2 · stable and changing use 90% on 10% · changing phase = 50K · Zipf exponent = 1.1 (tpp-remote_ns)</option>
+<option value="results/expanded/figures/tpp-sequential.svg">TPP-inspired on Sequential · 4 KiB stride · epoch size vs. lifetime — Rows show requests per epoch. Columns show the number of epochs a page remains active. (tpp-sequential)</option>
+<option value="results/expanded/figures/tpp-stable.svg">TPP-inspired on Stable hot set · 90% on 10% · epoch size vs. lifetime — Rows show requests per epoch. Columns show the number of epochs a page remains active. (tpp-stable)</option>
+<option value="results/expanded/figures/tpp-uniform.svg">TPP-inspired on Uniform random · epoch size vs. lifetime — Rows show requests per epoch. Columns show the number of epochs a page remains active. (tpp-uniform)</option>
+<option value="results/expanded/figures/tpp-zipf.svg">TPP-inspired on Zipf · exponent 1.1 · epoch size vs. lifetime — Rows show requests per epoch. Columns show the number of epochs a page remains active. (tpp-zipf)</option>
+<option value="results/expanded/figures/workloads.svg">Tuned policy speedup by workload — Stable and changing use 90% on 10% · changing switches every 50K · Zipf exponent 1.1 · page / line stride 4 KiB / 64 B (workloads)</option>
+</optgroup>
+<optgroup label="full/E2">
+<option value="results/full/E2/00.svg">Policy speedup vs. static · stable (00)</option>
+<option value="results/full/E2/01.svg">Policy speedup vs. static · changing (01)</option>
+<option value="results/full/E2/02.svg">Policy speedup vs. static · uniform (02)</option>
+<option value="results/full/E2/03.svg">Policy speedup vs. static · zipf (03)</option>
+<option value="results/full/E2/04.svg">Policy speedup vs. static · bursty (04)</option>
+<option value="results/full/E2/05.svg">Policy speedup vs. static · sequential (05)</option>
+<option value="results/full/E2/06.svg">Policy speedup vs. static · lines (06)</option>
+</optgroup>
+<optgroup label="full/E3">
+<option value="results/full/E3/00.svg">Policy speedup vs. static · threshold=1, window=10000 (00)</option>
+<option value="results/full/E3/01.svg">Policy speedup vs. static · threshold=1, window=50000 (01)</option>
+<option value="results/full/E3/02.svg">Policy speedup vs. static · threshold=1, window=100000 (02)</option>
+<option value="results/full/E3/03.svg">Policy speedup vs. static · threshold=1, window=250000 (03)</option>
+<option value="results/full/E3/04.svg">Policy speedup vs. static · threshold=1, window=500000 (04)</option>
+<option value="results/full/E3/05.svg">Policy speedup vs. static · threshold=2, window=10000 (05)</option>
+<option value="results/full/E3/06.svg">Policy speedup vs. static · threshold=2, window=50000 (06)</option>
+<option value="results/full/E3/07.svg">Policy speedup vs. static · threshold=2, window=100000 (07)</option>
+<option value="results/full/E3/08.svg">Policy speedup vs. static · threshold=2, window=250000 (08)</option>
+<option value="results/full/E3/09.svg">Policy speedup vs. static · threshold=2, window=500000 (09)</option>
+<option value="results/full/E3/10.svg">Policy speedup vs. static · threshold=4, window=10000 (10)</option>
+<option value="results/full/E3/11.svg">Policy speedup vs. static · threshold=4, window=50000 (11)</option>
+<option value="results/full/E3/12.svg">Policy speedup vs. static · threshold=4, window=100000 (12)</option>
+<option value="results/full/E3/13.svg">Policy speedup vs. static · threshold=4, window=250000 (13)</option>
+<option value="results/full/E3/14.svg">Policy speedup vs. static · threshold=4, window=500000 (14)</option>
+<option value="results/full/E3/15.svg">Policy speedup vs. static · threshold=8, window=10000 (15)</option>
+<option value="results/full/E3/16.svg">Policy speedup vs. static · threshold=8, window=50000 (16)</option>
+<option value="results/full/E3/17.svg">Policy speedup vs. static · threshold=8, window=100000 (17)</option>
+<option value="results/full/E3/18.svg">Policy speedup vs. static · threshold=8, window=250000 (18)</option>
+<option value="results/full/E3/19.svg">Policy speedup vs. static · threshold=8, window=500000 (19)</option>
+<option value="results/full/E3/20.svg">Policy speedup vs. static · threshold=16, window=10000 (20)</option>
+<option value="results/full/E3/21.svg">Policy speedup vs. static · threshold=16, window=50000 (21)</option>
+<option value="results/full/E3/22.svg">Policy speedup vs. static · threshold=16, window=100000 (22)</option>
+<option value="results/full/E3/23.svg">Policy speedup vs. static · threshold=16, window=250000 (23)</option>
+<option value="results/full/E3/24.svg">Policy speedup vs. static · threshold=16, window=500000 (24)</option>
+<option value="results/full/E3/25.svg">Policy speedup vs. static · threshold=32, window=10000 (25)</option>
+<option value="results/full/E3/26.svg">Policy speedup vs. static · threshold=32, window=50000 (26)</option>
+<option value="results/full/E3/27.svg">Policy speedup vs. static · threshold=32, window=100000 (27)</option>
+<option value="results/full/E3/28.svg">Policy speedup vs. static · threshold=32, window=250000 (28)</option>
+<option value="results/full/E3/29.svg">Policy speedup vs. static · threshold=32, window=500000 (29)</option>
+<option value="results/full/E3/30.svg">Policy speedup vs. static · threshold=64, window=10000 (30)</option>
+<option value="results/full/E3/31.svg">Policy speedup vs. static · threshold=64, window=50000 (31)</option>
+<option value="results/full/E3/32.svg">Policy speedup vs. static · threshold=64, window=100000 (32)</option>
+<option value="results/full/E3/33.svg">Policy speedup vs. static · threshold=64, window=250000 (33)</option>
+<option value="results/full/E3/34.svg">Policy speedup vs. static · threshold=64, window=500000 (34)</option>
+</optgroup>
+<optgroup label="full/E4">
+<option value="results/full/E4/00.svg">Policy speedup vs. static · capacity=0.05 (00)</option>
+<option value="results/full/E4/01.svg">Policy speedup vs. static · capacity=0.1 (01)</option>
+<option value="results/full/E4/02.svg">Policy speedup vs. static · capacity=0.25 (02)</option>
+<option value="results/full/E4/03.svg">Policy speedup vs. static · capacity=0.5 (03)</option>
+<option value="results/full/E4/04.svg">Policy speedup vs. static · capacity=0.75 (04)</option>
+</optgroup>
+<optgroup label="full/E5">
+<option value="results/full/E5/00.svg">Policy speedup vs. static · remote_ns=150 (00)</option>
+<option value="results/full/E5/01.svg">Policy speedup vs. static · remote_ns=200 (01)</option>
+<option value="results/full/E5/02.svg">Policy speedup vs. static · remote_ns=271 (02)</option>
+<option value="results/full/E5/03.svg">Policy speedup vs. static · remote_ns=300 (03)</option>
+<option value="results/full/E5/04.svg">Policy speedup vs. static · remote_ns=500 (04)</option>
+<option value="results/full/E5/05.svg">Policy speedup vs. static · remote_ns=800 (05)</option>
+</optgroup>
+<optgroup label="full/E6">
+<option value="results/full/E6/00.svg">Policy speedup vs. static · fixed_ns=0 (00)</option>
+<option value="results/full/E6/01.svg">Policy speedup vs. static · fixed_ns=250 (01)</option>
+<option value="results/full/E6/02.svg">Policy speedup vs. static · fixed_ns=500 (02)</option>
+<option value="results/full/E6/03.svg">Policy speedup vs. static · fixed_ns=1000 (03)</option>
+<option value="results/full/E6/04.svg">Policy speedup vs. static · fixed_ns=2000 (04)</option>
+<option value="results/full/E6/05.svg">Policy speedup vs. static · fixed_ns=5000 (05)</option>
+<option value="results/full/E6/06.svg">Policy speedup vs. static · bandwidth=2 (06)</option>
+<option value="results/full/E6/07.svg">Policy speedup vs. static · bandwidth=4 (07)</option>
+<option value="results/full/E6/08.svg">Policy speedup vs. static · bandwidth=8 (08)</option>
+<option value="results/full/E6/09.svg">Policy speedup vs. static · bandwidth=16 (09)</option>
+<option value="results/full/E6/10.svg">Policy speedup vs. static · bandwidth=32 (10)</option>
+<option value="results/full/E6/11.svg">Policy speedup vs. static · bandwidth=64 (11)</option>
+</optgroup>
+<optgroup label="full/E7">
+<option value="results/full/E7/00.svg">Policy speedup vs. static · page_bytes=4096 (00)</option>
+<option value="results/full/E7/01.svg">Policy speedup vs. static · page_bytes=16384 (01)</option>
+<option value="results/full/E7/02.svg">Policy speedup vs. static · page_bytes=65536 (02)</option>
+<option value="results/full/E7/03.svg">Policy speedup vs. static · page_bytes=2097152 (03)</option>
+</optgroup>
+<optgroup label="full/E8">
+<option value="results/full/E8/00.svg">Policy speedup vs. static · phase_length=0 (00)</option>
+<option value="results/full/E8/01.svg">Policy speedup vs. static · phase_length=1000 (01)</option>
+<option value="results/full/E8/02.svg">Policy speedup vs. static · phase_length=10000 (02)</option>
+<option value="results/full/E8/03.svg">Policy speedup vs. static · phase_length=50000 (03)</option>
+<option value="results/full/E8/04.svg">Policy speedup vs. static · phase_length=100000 (04)</option>
+<option value="results/full/E8/05.svg">Policy speedup vs. static · phase_length=250000 (05)</option>
+<option value="results/full/E8/06.svg">Policy speedup vs. static · phase_length=500000 (06)</option>
+</optgroup>
+<optgroup label="full/figures">
+<option value="results/full/figures/E2.svg">Workload comparison (E2)</option>
+<option value="results/full/figures/E3threshold.svg">Threshold tuning · columns show the history length (E3threshold)</option>
+<option value="results/full/figures/E4.svg">Local capacity as a fraction of the footprint (E4)</option>
+<option value="results/full/figures/E5.svg">Remote latency in ns (E5)</option>
+<option value="results/full/figures/E6bandwidth.svg">Effective copy bandwidth in GB/s (E6bandwidth)</option>
+<option value="results/full/figures/E6fixed.svg">Fixed overhead per direction in ns (E6fixed)</option>
+<option value="results/full/figures/E7.svg">Migration granularity on a fixed base trace (E7)</option>
+<option value="results/full/figures/E8.svg">Requests between hot-set changes (E8)</option>
+<option value="results/full/figures/horizon.svg">A longer lookahead changes which policy wins (horizon)</option>
+<option value="results/full/figures/linkimmediate.svg">Immediate · remote latency by migration bandwidth (linkimmediate)</option>
+<option value="results/full/figures/localityadaptive.svg">Adaptive · hot-set size by fraction of requests to hot pages (localityadaptive)</option>
+</optgroup>
+<optgroup label="full/horizon">
+<option value="results/full/horizon/00.svg">Policy speedup vs. static · horizon=50000 (00)</option>
+<option value="results/full/horizon/01.svg">Policy speedup vs. static · horizon=100000 (01)</option>
+<option value="results/full/horizon/02.svg">Policy speedup vs. static · horizon=200000 (02)</option>
+<option value="results/full/horizon/03.svg">Policy speedup vs. static · horizon=500000 (03)</option>
+</optgroup>
+<optgroup label="full/link">
+<option value="results/full/link/00.svg">Policy speedup vs. static · remote_ns=150, bandwidth=2 (00)</option>
+<option value="results/full/link/01.svg">Policy speedup vs. static · remote_ns=150, bandwidth=4 (01)</option>
+<option value="results/full/link/02.svg">Policy speedup vs. static · remote_ns=150, bandwidth=8 (02)</option>
+<option value="results/full/link/03.svg">Policy speedup vs. static · remote_ns=150, bandwidth=16 (03)</option>
+<option value="results/full/link/04.svg">Policy speedup vs. static · remote_ns=150, bandwidth=32 (04)</option>
+<option value="results/full/link/05.svg">Policy speedup vs. static · remote_ns=150, bandwidth=64 (05)</option>
+<option value="results/full/link/06.svg">Policy speedup vs. static · remote_ns=200, bandwidth=2 (06)</option>
+<option value="results/full/link/07.svg">Policy speedup vs. static · remote_ns=200, bandwidth=4 (07)</option>
+<option value="results/full/link/08.svg">Policy speedup vs. static · remote_ns=200, bandwidth=8 (08)</option>
+<option value="results/full/link/09.svg">Policy speedup vs. static · remote_ns=200, bandwidth=16 (09)</option>
+<option value="results/full/link/10.svg">Policy speedup vs. static · remote_ns=200, bandwidth=32 (10)</option>
+<option value="results/full/link/11.svg">Policy speedup vs. static · remote_ns=200, bandwidth=64 (11)</option>
+<option value="results/full/link/12.svg">Policy speedup vs. static · remote_ns=271, bandwidth=2 (12)</option>
+<option value="results/full/link/13.svg">Policy speedup vs. static · remote_ns=271, bandwidth=4 (13)</option>
+<option value="results/full/link/14.svg">Policy speedup vs. static · remote_ns=271, bandwidth=8 (14)</option>
+<option value="results/full/link/15.svg">Policy speedup vs. static · remote_ns=271, bandwidth=16 (15)</option>
+<option value="results/full/link/16.svg">Policy speedup vs. static · remote_ns=271, bandwidth=32 (16)</option>
+<option value="results/full/link/17.svg">Policy speedup vs. static · remote_ns=271, bandwidth=64 (17)</option>
+<option value="results/full/link/18.svg">Policy speedup vs. static · remote_ns=500, bandwidth=2 (18)</option>
+<option value="results/full/link/19.svg">Policy speedup vs. static · remote_ns=500, bandwidth=4 (19)</option>
+<option value="results/full/link/20.svg">Policy speedup vs. static · remote_ns=500, bandwidth=8 (20)</option>
+<option value="results/full/link/21.svg">Policy speedup vs. static · remote_ns=500, bandwidth=16 (21)</option>
+<option value="results/full/link/22.svg">Policy speedup vs. static · remote_ns=500, bandwidth=32 (22)</option>
+<option value="results/full/link/23.svg">Policy speedup vs. static · remote_ns=500, bandwidth=64 (23)</option>
+<option value="results/full/link/24.svg">Policy speedup vs. static · remote_ns=800, bandwidth=2 (24)</option>
+<option value="results/full/link/25.svg">Policy speedup vs. static · remote_ns=800, bandwidth=4 (25)</option>
+<option value="results/full/link/26.svg">Policy speedup vs. static · remote_ns=800, bandwidth=8 (26)</option>
+<option value="results/full/link/27.svg">Policy speedup vs. static · remote_ns=800, bandwidth=16 (27)</option>
+<option value="results/full/link/28.svg">Policy speedup vs. static · remote_ns=800, bandwidth=32 (28)</option>
+<option value="results/full/link/29.svg">Policy speedup vs. static · remote_ns=800, bandwidth=64 (29)</option>
+</optgroup>
+<optgroup label="full/locality">
+<option value="results/full/locality/00.svg">Policy speedup vs. static · hot_fraction=0.05, hot_probability=0.6 (00)</option>
+<option value="results/full/locality/01.svg">Policy speedup vs. static · hot_fraction=0.05, hot_probability=0.7 (01)</option>
+<option value="results/full/locality/02.svg">Policy speedup vs. static · hot_fraction=0.05, hot_probability=0.8 (02)</option>
+<option value="results/full/locality/03.svg">Policy speedup vs. static · hot_fraction=0.05, hot_probability=0.9 (03)</option>
+<option value="results/full/locality/04.svg">Policy speedup vs. static · hot_fraction=0.05, hot_probability=0.95 (04)</option>
+<option value="results/full/locality/05.svg">Policy speedup vs. static · hot_fraction=0.1, hot_probability=0.6 (05)</option>
+<option value="results/full/locality/06.svg">Policy speedup vs. static · hot_fraction=0.1, hot_probability=0.7 (06)</option>
+<option value="results/full/locality/07.svg">Policy speedup vs. static · hot_fraction=0.1, hot_probability=0.8 (07)</option>
+<option value="results/full/locality/08.svg">Policy speedup vs. static · hot_fraction=0.1, hot_probability=0.9 (08)</option>
+<option value="results/full/locality/09.svg">Policy speedup vs. static · hot_fraction=0.1, hot_probability=0.95 (09)</option>
+<option value="results/full/locality/10.svg">Policy speedup vs. static · hot_fraction=0.2, hot_probability=0.6 (10)</option>
+<option value="results/full/locality/11.svg">Policy speedup vs. static · hot_fraction=0.2, hot_probability=0.7 (11)</option>
+<option value="results/full/locality/12.svg">Policy speedup vs. static · hot_fraction=0.2, hot_probability=0.8 (12)</option>
+<option value="results/full/locality/13.svg">Policy speedup vs. static · hot_fraction=0.2, hot_probability=0.9 (13)</option>
+<option value="results/full/locality/14.svg">Policy speedup vs. static · hot_fraction=0.2, hot_probability=0.95 (14)</option>
+<option value="results/full/locality/15.svg">Policy speedup vs. static · hot_fraction=0.3, hot_probability=0.6 (15)</option>
+<option value="results/full/locality/16.svg">Policy speedup vs. static · hot_fraction=0.3, hot_probability=0.7 (16)</option>
+<option value="results/full/locality/17.svg">Policy speedup vs. static · hot_fraction=0.3, hot_probability=0.8 (17)</option>
+<option value="results/full/locality/18.svg">Policy speedup vs. static · hot_fraction=0.3, hot_probability=0.9 (18)</option>
+<option value="results/full/locality/19.svg">Policy speedup vs. static · hot_fraction=0.3, hot_probability=0.95 (19)</option>
+<option value="results/full/locality/20.svg">Policy speedup vs. static · hot_fraction=0.4, hot_probability=0.6 (20)</option>
+<option value="results/full/locality/21.svg">Policy speedup vs. static · hot_fraction=0.4, hot_probability=0.7 (21)</option>
+<option value="results/full/locality/22.svg">Policy speedup vs. static · hot_fraction=0.4, hot_probability=0.8 (22)</option>
+<option value="results/full/locality/23.svg">Policy speedup vs. static · hot_fraction=0.4, hot_probability=0.9 (23)</option>
+<option value="results/full/locality/24.svg">Policy speedup vs. static · hot_fraction=0.4, hot_probability=0.95 (24)</option>
+<option value="results/full/locality/25.svg">Policy speedup vs. static · hot_fraction=0.5, hot_probability=0.6 (25)</option>
+<option value="results/full/locality/26.svg">Policy speedup vs. static · hot_fraction=0.5, hot_probability=0.7 (26)</option>
+<option value="results/full/locality/27.svg">Policy speedup vs. static · hot_fraction=0.5, hot_probability=0.8 (27)</option>
+<option value="results/full/locality/28.svg">Policy speedup vs. static · hot_fraction=0.5, hot_probability=0.9 (28)</option>
+<option value="results/full/locality/29.svg">Policy speedup vs. static · hot_fraction=0.5, hot_probability=0.95 (29)</option>
+</optgroup>
+<optgroup label="interactions/figures">
+<option value="results/interactions/figures/capacity-changing-adaptive.svg">Adaptive on Changing every 50K — Local capacity →  ·  90% of accesses target the hot set  ·  adaptive history 500K (capacity-changing-adaptive)</option>
+<option value="results/interactions/figures/capacity-stable-adaptive.svg">Adaptive on Stable hot set — Local capacity →  ·  90% of accesses target the hot set  ·  adaptive history 500K (capacity-stable-adaptive)</option>
+<option value="results/interactions/figures/copy-bursty-cost.svg">Cost-aware on Bursty · 12 repeats + 64 random — Effective copy bandwidth in GB/s →  ·  cost-aware history and prediction horizon 100K (copy-bursty-cost)</option>
+<option value="results/interactions/figures/copy-changing-cost.svg">Cost-aware on Changing · 90% on 10% · 50K phases — Effective copy bandwidth in GB/s →  ·  cost-aware history and prediction horizon 100K (copy-changing-cost)</option>
+<option value="results/interactions/figures/copy-lines-cost.svg">Cost-aware on Line scan · 64 B stride — Effective copy bandwidth in GB/s →  ·  cost-aware history and prediction horizon 100K (copy-lines-cost)</option>
+<option value="results/interactions/figures/copy-sequential-cost.svg">Cost-aware on Page scan · 4 KiB stride — Effective copy bandwidth in GB/s →  ·  cost-aware history and prediction horizon 100K (copy-sequential-cost)</option>
+<option value="results/interactions/figures/copy-stable-cost.svg">Cost-aware on Stable hot set · 90% on 10% — Effective copy bandwidth in GB/s →  ·  cost-aware history and prediction horizon 100K (copy-stable-cost)</option>
+<option value="results/interactions/figures/copy-uniform-cost.svg">Cost-aware on Uniform random — Effective copy bandwidth in GB/s →  ·  cost-aware history and prediction horizon 100K (copy-uniform-cost)</option>
+<option value="results/interactions/figures/copy-zipf-cost.svg">Cost-aware on Zipf · exponent 1.1 — Effective copy bandwidth in GB/s →  ·  cost-aware history and prediction horizon 100K (copy-zipf-cost)</option>
+<option value="results/interactions/figures/forecast-80-20-cost.svg">Cost-aware on 80% on 20% — Horizon in requests →  ·  zero adjacent overlap · 100K history, LRU victim (forecast-80-20-cost)</option>
+<option value="results/interactions/figures/forecast-80-20-oracle_lru.svg">Oracle-LRU on 80% on 20% — Horizon in requests →  ·  zero adjacent overlap · exact future, LRU victim (forecast-80-20-oracle_lru)</option>
+<option value="results/interactions/figures/forecast-80-20-oracle_min.svg">Oracle-Min on 80% on 20% — Horizon in requests →  ·  zero adjacent overlap · exact future, least future use (forecast-80-20-oracle_min)</option>
+<option value="results/interactions/figures/forecast-90-10-cost.svg">Cost-aware on 90% on 10% — Horizon in requests →  ·  zero adjacent overlap · 100K history, LRU victim (forecast-90-10-cost)</option>
+<option value="results/interactions/figures/forecast-90-10-oracle_lru.svg">Oracle-LRU on 90% on 10% — Horizon in requests →  ·  zero adjacent overlap · exact future, LRU victim (forecast-90-10-oracle_lru)</option>
+<option value="results/interactions/figures/forecast-90-10-oracle_min.svg">Oracle-Min on 90% on 10% — Horizon in requests →  ·  zero adjacent overlap · exact future, least future use (forecast-90-10-oracle_min)</option>
+<option value="results/interactions/figures/history-80-20-threshold.svg">Fixed count on 80% on 20% — History in requests →  ·  fixed threshold 16 hits  ·  zero overlap between adjacent phases (history-80-20-threshold)</option>
+<option value="results/interactions/figures/history-90-10-threshold.svg">Fixed count on 90% on 10% — History in requests →  ·  fixed threshold 16 hits  ·  zero overlap between adjacent phases (history-90-10-threshold)</option>
+<option value="results/interactions/figures/latency-bursty-threshold.svg">Fixed count on Bursty · 12 repeats + 64 random — Remote latency in ns →  ·  history 100K requests  ·  local latency 114 ns (latency-bursty-threshold)</option>
+<option value="results/interactions/figures/latency-changing-threshold.svg">Fixed count on Changing · 90% on 10% · 50K phases — Remote latency in ns →  ·  history 100K requests  ·  local latency 114 ns (latency-changing-threshold)</option>
+<option value="results/interactions/figures/latency-lines-threshold.svg">Fixed count on Line scan · 64 B stride — Remote latency in ns →  ·  history 100K requests  ·  local latency 114 ns (latency-lines-threshold)</option>
+<option value="results/interactions/figures/latency-sequential-threshold.svg">Fixed count on Page scan · 4 KiB stride — Remote latency in ns →  ·  history 100K requests  ·  local latency 114 ns (latency-sequential-threshold)</option>
+<option value="results/interactions/figures/latency-stable-threshold.svg">Fixed count on Stable hot set · 90% on 10% — Remote latency in ns →  ·  history 100K requests  ·  local latency 114 ns (latency-stable-threshold)</option>
+<option value="results/interactions/figures/latency-uniform-threshold.svg">Fixed count on Uniform random — Remote latency in ns →  ·  history 100K requests  ·  local latency 114 ns (latency-uniform-threshold)</option>
+<option value="results/interactions/figures/latency-zipf-threshold.svg">Fixed count on Zipf · exponent 1.1 — Remote latency in ns →  ·  history 100K requests  ·  local latency 114 ns (latency-zipf-threshold)</option>
+<option value="results/interactions/figures/pages-bursty-threshold.svg">Fixed count on Bursty · 12 repeats + 64 random — Migration size →  ·  history 100K requests  ·  byte footprint and base-page sequence held fixed (pages-bursty-threshold)</option>
+<option value="results/interactions/figures/pages-changing-threshold.svg">Fixed count on Changing · 90% on 10% · 50K phases — Migration size →  ·  history 100K requests  ·  byte footprint and base-page sequence held fixed (pages-changing-threshold)</option>
+<option value="results/interactions/figures/pages-lines-threshold.svg">Fixed count on Line scan · 64 B stride — Migration size →  ·  history 100K requests  ·  byte footprint and base-page sequence held fixed (pages-lines-threshold)</option>
+<option value="results/interactions/figures/pages-sequential-threshold.svg">Fixed count on Page scan · 4 KiB stride — Migration size →  ·  history 100K requests  ·  byte footprint and base-page sequence held fixed (pages-sequential-threshold)</option>
+<option value="results/interactions/figures/pages-stable-threshold.svg">Fixed count on Stable hot set · 90% on 10% — Migration size →  ·  history 100K requests  ·  byte footprint and base-page sequence held fixed (pages-stable-threshold)</option>
+<option value="results/interactions/figures/pages-uniform-threshold.svg">Fixed count on Uniform random — Migration size →  ·  history 100K requests  ·  byte footprint and base-page sequence held fixed (pages-uniform-threshold)</option>
+<option value="results/interactions/figures/pages-zipf-threshold.svg">Fixed count on Zipf · exponent 1.1 — Migration size →  ·  history 100K requests  ·  byte footprint and base-page sequence held fixed (pages-zipf-threshold)</option>
+</optgroup>
+<optgroup label="pilot">
+<option value="results/pilot/00.svg">Policy speedup vs. static · stable (00)</option>
+<option value="results/pilot/01.svg">Policy speedup vs. static · changing (01)</option>
+<option value="results/pilot/02.svg">Policy speedup vs. static · uniform (02)</option>
+</optgroup></select></label>
+<a id="open">Open SVG</a> · <a id="save" download>Save SVG</a>
+<img id="figure" alt="">
+<script>
+const experiment = document.querySelector('#experiment');
+const plot = document.querySelector('#plot');
+const figure = document.querySelector('#figure');
+const groups = Array.from(plot.children);
+for (const group of groups) experiment.add(new Option(group.label, group.label));
+function showPlot() {
+    figure.alt = plot.selectedOptions[0].textContent;
+    figure.src = plot.value;
+    document.querySelector('#open').href = plot.value;
+    document.querySelector('#save').href = plot.value;
+}
+function selectGroup() {
+    const group = groups[experiment.selectedIndex];
+    plot.replaceChildren(group.cloneNode(true));
+    plot.selectedIndex = 0;
+    showPlot();
+}
+const overview = 'results/expanded/figures/workloads.svg';
+if (plot.querySelector('option[value="' + overview + '"]')) experiment.value = 'expanded/figures';
+selectGroup();
+if (plot.querySelector('option[value="' + overview + '"]')) {
+    plot.value = overview;
+    showPlot();
+}
+experiment.addEventListener('change', selectGroup);
+plot.addEventListener('change', showPlot);
+</script></body></html>

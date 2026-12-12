@@ -1,0 +1,27 @@
+{
+  "threshold": {
+    "threshold": 16,
+    "window": 100000
+  },
+  "burst": {
+    "threshold": 16,
+    "window": 100000
+  },
+  "cost": {
+    "window": 100000,
+    "horizon": 100000
+  },
+  "adaptive": {
+    "window": 500000
+  },
+  "tpp": {
+    "epoch": 1000,
+    "lifetime": 2
+  },
+  "oracle_min": {
+    "horizon": 1000000
+  },
+  "oracle_lru": {
+    "horizon": 1000000
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "requests": 1000000,
+  "base_pages": 65536,
+  "capacity": 0.25,
+  "page_bytes": 4096,
+  "local_ns": 114,
+  "remote_ns": 271,
+  "bandwidth": 16,
+  "fixed_ns": 1000,
+  "window": 100000,
+  "horizon": 100000,
+  "threshold": 8,
+  "short": 1000,
+  "minimum": 3,
+  "factor": 5,
+  "epoch": 10000,
+  "lifetime": 10,
+  "workload": "hot",
+  "hot_fraction": 0.1,
+  "hot_probability": 0.9,
+  "phase_length": 0,
+  "overlap": 0
+}
